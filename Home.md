@@ -10,6 +10,33 @@ Before we can create a better calculation system, we must first create a mockup 
 
 **Calculating the Sun's irradiation output:** 
 
-The first characteristic that is going to make our calculator unique is its ability to take into account the suns irradiance. To do this there are a couple characteristics we must take into account. These are Location, Sun's Altitude and Time. While finding Location and Time are quite arbitrary, finding the Sun's Altitude at a given point is a little more complicated.
+The first characteristic that is going to make our calculator unique is its ability to take into account the suns irradiance. To do this there are a couple characteristics we must take into account. 
+-Global Radiation (GR) (This is what we want to calculate and is the total amount of radiation from the sun reaching a given area)
+-Direct Radiation (DIR) (Non-Difused Radation)
+-Difuse Radiation (DR) (Solar Radiation Difused as it enters the atmosphere)
 
-I\left (\beta \right)=I_{Bh}\cos \theta_i+I_DR_D+I_{Th}R_A(W/m2)(4.1)
+These values relate to each other through the formula: `GR = DIR + DR`. 
+
+**Calculating Direct Radiation:**
+
+The direct insolation from the sun map sector (Dirθ,α) with a centroid at zenith angle (θ) and azimuth angle (α) is calculated using the following equation:
+
+` Dirθ,α = SConst * βm(θ) * SunDurθ,α * SunGapθ,α * cos(AngInθ,α)`
+
+
+
+Variables Used:
+
+SConst — The solar flux outside the atmosphere at the mean earth-sun distance, known as solar constant. The solar constant used in the analysis is 1367 W/m2. This is consistent with the World Radiation Center (WRC) solar constant.
+
+β — The transmissivity of the atmosphere (averaged over all wavelengths) for the shortest path (in the direction of the zenith).
+
+m(θ) — The relative optical path length, measured as a proportion relative to the zenith path length (see equation 3 below).
+
+SunDurθ,α — The time duration represented by the sky sector. For most sectors, it is equal to the day interval (for example, a month) 
+multiplied by the hour interval (for example, a half hour). For partial sectors (near the horizon), the duration is calculated using spherical geometry.
+
+SunGapθ,α — The gap fraction for the sun map sector.
+
+AngInθ,α — The angle of incidence between the centroid of the sky sector and the axis normal to the surface (see equation 4 below).
+
