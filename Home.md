@@ -60,5 +60,11 @@ It is then as simple as adding both equations together to create a final formula
 
 `(Dirθ,α = SConst * βm(θ) * SunDurθ,α * SunGapθ,α * cos(AngInθ,α)) + (Dirθ,α = SConst * βm(θ) * SunDurθ,α * SunGapθ,α * cos(AngInθ,α)) = GR`
 
+Luckily our code can be drastically simplified with the help of the [PySolar](https://pysolar.readthedocs.io/en/latest/#) Python Lib. Using this we can turn hundreds of lines of code into the following:
 
+`latitude_deg = 42.206
+longitude_deg = -71.382
+date = datetime.datetime(2007, 2, 18, 15, 13, 1, 130320, tzinfo=datetime.timezone.utc)
+altitude_deg = get_altitude(latitude_deg, longitude_deg, date)
+print (radiation.get_radiation_direct(date, altitude_deg))`
 
