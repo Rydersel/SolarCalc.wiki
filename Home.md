@@ -23,8 +23,6 @@ The direct insolation from the sun map sector (Dirθ,α) with a centroid at zeni
 
 ` Dirθ,α = SConst * βm(θ) * SunDurθ,α * SunGapθ,α * cos(AngInθ,α)`
 
-
-
 Variables Used:
 
 SConst — The solar flux outside the atmosphere at the mean earth-sun distance, known as solar constant. The solar constant used in the analysis is 1367 W/m2. This is consistent with the World Radiation Center (WRC) solar constant.
@@ -39,4 +37,28 @@ multiplied by the hour interval (for example, a half hour). For partial sectors 
 SunGapθ,α — The gap fraction for the sun map sector.
 
 AngInθ,α — The angle of incidence between the centroid of the sky sector and the axis normal to the surface (see equation 4 below).
+
+
+**Calculating Difused Radiation:*
+
+For each sky sector, the diffuse radiation at its centroid (Dif) is calculated, integrated over the time interval, and corrected by the gap fraction and angle of incidence using the following equation:
+
+
+` Difθ,α = Rglb * Pdif * Dur * SkyGapθ,α * Weightθ,α * cos(AngInθ,α)`
+
+Variables:
+
+Rglb — The global normal radiation (see equation 6 below).
+Pdif — The proportion of global normal radiation flux that is diffused. Typically it is approximately 0.2 for very clear sky conditions and 0.7 for very cloudy sky conditions.
+Dur — The time interval for analysis.
+SkyGapθ,α — The gap fraction (proportion of visible sky) for the sky sector.
+Weightθ,α — The proportion of diffuse radiation originating in a given sky sector relative to all sectors (see equations 7 and 8 below).
+AngInθ,α — The angle of incidence between the centroid of the sky sector and the intercepting surface.
+
+
+It is then as simple as adding both equations together to create a final formula for global radiation we can then implement in our code.
+
+`(Dirθ,α = SConst * βm(θ) * SunDurθ,α * SunGapθ,α * cos(AngInθ,α)) + (Dirθ,α = SConst * βm(θ) * SunDurθ,α * SunGapθ,α * cos(AngInθ,α)) = GR`
+
+
 
