@@ -95,3 +95,13 @@ date = datetime.datetime(2007, 2, 18, 15, 13, 1, 130320, tzinfo=datetime.timezon
 altitude_deg = get_altitude(latitude_deg, longitude_deg, date)
 print (radiation.get_radiation_direct(date, altitude_deg))`
 
+
+
+
+**What we can do with this info: **
+
+-using this information we can now calculate exact solar array size required for a given person's energy needs at a given time of the year and location.
+
+-We can also now estimate the ammount of energy produced by said array at different points throughout the year. 
+
+An Implementation of this can be seen in this project.
