@@ -98,6 +98,11 @@ print (radiation.get_radiation_direct(date, altitude_deg))`
 
 
 
+
+
+
+
+
 **What we can do with this info: **
 
 -using this information we can now calculate exact solar array size required for a given person's energy needs at a given time of the year and location.
