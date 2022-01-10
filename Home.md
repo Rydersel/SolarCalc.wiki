@@ -62,7 +62,29 @@ It is then as simple as adding both equations together to create a final formula
 
 Luckily our code can be drastically simplified with the help of the [PySolar](https://pysolar.readthedocs.io/en/latest/#) Python Lib. Using this we can turn hundreds of lines of code into the following:
 
-`latitude_deg = 42.206
+
+
+**Calculate Sun's Altitude:**
+
+`
+latitude = YOUR_LATITUDE_GOES_HERE
+longitude = YOUR_LONGITUDE_GOES_HERE
+
+date = datetime.datetime.now(datetime.timezone.utc)
+print(get_altitude(latitude, longitude, date))`
+
+**Calculate Sun's Azimuth:**
+`
+latitude = 42.206
+longitude = -71.382
+
+date = datetime.datetime(2007, 2, 18, 15, 13, 1, 130320, tzinfo=datetime.timezone.utc)
+print(get_azimuth(latitude, longitude, date))
+`
+
+**Calculate Suns Irradiation (using results of code above:)**
+`
+latitude_deg = 42.206
 longitude_deg = -71.382
 date = datetime.datetime(2007, 2, 18, 15, 13, 1, 130320, tzinfo=datetime.timezone.utc)
 altitude_deg = get_altitude(latitude_deg, longitude_deg, date)
