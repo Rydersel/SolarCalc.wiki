@@ -49,10 +49,15 @@ For each sky sector, the diffuse radiation at its centroid (Dif) is calculated, 
 Variables:
 
 Rglb — The global normal radiation (` Rglb = (SConst Σ(βm(θ))) / (1 - Pdif)`).
+
 Pdif — The proportion of global normal radiation flux that is diffused. Typically it is approximately 0.2 for very clear sky conditions and 0.7 for very cloudy sky conditions.
+
 Dur — The time interval for analysis.
+
 SkyGapθ,α — The gap fraction (proportion of visible sky) for the sky sector.
+
 Weightθ,α — The proportion of diffuse radiation originating in a given sky sector relative to all sectors (see equations 7 and 8 below).
+
 AngInθ,α — The angle of incidence between the centroid of the sky sector and the intercepting surface.
 
 
